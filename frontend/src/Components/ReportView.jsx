@@ -7,12 +7,14 @@ import {
   printReport,
 } from "../utils/reportExport";
 import { updateReportInformation } from "../api";
+import { useParams } from "react-router-dom";
 
 export default function ReportView({
   topic,
   report,
   feedback,
   onReportChange,
+  report_id,
 }) {
   const [tab, setTab] = useState("report");
   const [copied, setCopied] = useState(false);
@@ -23,6 +25,8 @@ export default function ReportView({
   const [isSaved, setIsSaved] = useState(true);
   const exportMenuRef = useRef(null);
   const score = feedback?.match(/(\d+(?:\.\d+)?)\s*\/\s*10/)?.[1];
+
+  const { reportId } = useParams();
 
   useEffect(() => {
     if (!exportMenuOpen) return undefined;
@@ -108,11 +112,8 @@ export default function ReportView({
               onClick={() => {
                 // setDraftReport(report);
                 if (isSaved == false) {
-                  console.log('report', report)
-                  updateReportInformation(
-                    (topic = topic),
-                    (report = report),
-                  );
+                  // console.log("report", report_id);
+                  updateReportInformation(topic, report, report_id);
                 }
                 setIsSaved(true);
               }}
@@ -130,11 +131,11 @@ export default function ReportView({
                   onReportChange?.(draftReport);
 
                   setIsEditing(false);
-                  setIsSaved(false)
+                  setIsSaved(false);
                 } else {
                   setDraftReport(report);
                   setIsEditing(true);
-                  setIsSaved(false)
+                  setIsSaved(false);
                 }
               }}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${

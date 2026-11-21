@@ -256,11 +256,13 @@ export async function suggestReportInfo(topic, report, messages = []) {
 
 // -------------------------------
 // report content update
-export async function updateReportInformation(topic, report) {
-  console.log('update report ----------')
+export async function updateReportInformation(topic, report, report_id) {
+  console.log("update topic ----------", topic);
+  console.log("update report ----------", report);
+  console.log("update report_id ----------", report_id);
   try {
     const res = await axios.put(
-      "http://localhost:8000/api/v1/research/report/ba83cbb2-2d42-4ddb-b236-6288d8caaf36",
+      `${import.meta.env.VITE_BASE_URL}/api/v1/research/report/${report_id}`,
       {
         topic: topic,
         report: report,
@@ -274,13 +276,13 @@ export async function updateReportInformation(topic, report) {
       },
     );
 
-    if(res?.status == 200){
-      console.log('res', res)
+    if (res?.status == 200) {
+      console.log("res", res);
     }
 
-    return res
+    return res;
   } catch (error) {
-    console.log('error', error)
-    console.log('error', error?.response?.message)
+    console.log("error", error);
+    console.log("error", error?.response?.message);
   }
 }

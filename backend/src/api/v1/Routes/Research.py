@@ -258,13 +258,15 @@ def updateReport_(
     db: Annotated[Session, Depends(get_db)],
     user: CurrentUser,
 ):
+
+    print("report id", report_id)
     report = db.scalar(
         select(ReportAnalysis).where(
             ReportAnalysis.id == report_id,
             ReportAnalysis.user_id == user.id,
         )
     )
-    
+
     print(request.topic)
     # print("--------------------------------------------------------- \n",request.report)
 

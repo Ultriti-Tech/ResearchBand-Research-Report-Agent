@@ -11,7 +11,13 @@ const SUGGESTIONS = [
   "Add a concise executive summary",
 ];
 
-export default function ChatBot({ topic, report, onReportChange, setCredits }) {
+export default function ChatBot({
+  topic,
+  report,
+  onReportChange,
+  setCredits,
+  report_id,
+}) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
@@ -108,8 +114,12 @@ export default function ChatBot({ topic, report, onReportChange, setCredits }) {
 
     onReportChange(pendingEdit.updatedReport);
     updateReportInformation(
-      (topic = topic),
+      topic,
       (report = pendingEdit.updatedReport),
+      report_id,
+      // (report_id = report_id),
+      // (topic = topic),
+      // (report = pendingEdit.updatedReport),
     );
 
     setPendingEdit(null);

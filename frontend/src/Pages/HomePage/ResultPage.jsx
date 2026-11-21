@@ -67,9 +67,7 @@ export default function ResultPage() {
       <Navbar credits={credits} setshowBillingPlan={setshowBillingPlan} />
 
       {/* Pricing Modal */}
-      {showBillingPlan && (
-        <Pricing setshowBillingPlan={setshowBillingPlan} />
-      )}
+      {showBillingPlan && <Pricing setshowBillingPlan={setshowBillingPlan} />}
 
       {/* Mobile Tab Switcher for small screens */}
       {report && (
@@ -85,8 +83,17 @@ export default function ResultPage() {
               }`}
             >
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                <path d="M3 2.5A1.5 1.5 0 0 1 4.5 1h5.586a1.5 1.5 0 0 1 1.06.44l2.415 2.414A1.5 1.5 0 0 1 14 4.914V13.5a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 3 13.5v-11Z" stroke="currentColor" strokeWidth="1.3"/>
-                <path d="M9 1.5V5h3.5M6 8h4M6 11h4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
+                <path
+                  d="M3 2.5A1.5 1.5 0 0 1 4.5 1h5.586a1.5 1.5 0 0 1 1.06.44l2.415 2.414A1.5 1.5 0 0 1 14 4.914V13.5a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 3 13.5v-11Z"
+                  stroke="currentColor"
+                  strokeWidth="1.3"
+                />
+                <path
+                  d="M9 1.5V5h3.5M6 8h4M6 11h4"
+                  stroke="currentColor"
+                  strokeWidth="1.3"
+                  strokeLinecap="round"
+                />
               </svg>
               <span>Report</span>
             </button>
@@ -100,7 +107,11 @@ export default function ResultPage() {
               }`}
             >
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                <path d="M2.5 8a5.5 5.5 0 1 1 1.93 4.18L2 13.5l1.32-2.38A5.47 5.47 0 0 1 2.5 8Z" stroke="currentColor" strokeWidth="1.3"/>
+                <path
+                  d="M2.5 8a5.5 5.5 0 1 1 1.93 4.18L2 13.5l1.32-2.38A5.47 5.47 0 0 1 2.5 8Z"
+                  stroke="currentColor"
+                  strokeWidth="1.3"
+                />
               </svg>
               <span>AI Assistant</span>
             </button>
@@ -113,7 +124,9 @@ export default function ResultPage() {
         {/* Left Column: Report & Sources */}
         <section
           className={`workspace-content space-y-4 ${
-            report && mobileTab === "chat" ? "hidden min-[900px]:block" : "block"
+            report && mobileTab === "chat"
+              ? "hidden min-[900px]:block"
+              : "block"
           }`}
         >
           <Link
@@ -138,6 +151,7 @@ export default function ResultPage() {
           ) : report ? (
             <>
               <ReportView
+                report_id={report?.id}
                 topic={report.topic}
                 report={report.report}
                 feedback={report.feedback}
@@ -176,12 +190,14 @@ export default function ResultPage() {
               : "flex"
           }`}
         >
+          {/* {console.log("report", report)} */}
           <ChatBot
             setCredits={setCredits}
             key={report?.id || reportId}
             topic={report?.topic}
             report={report?.report}
             onReportChange={updateReport}
+            report_id={report?.id}
           />
         </aside>
       </div>
