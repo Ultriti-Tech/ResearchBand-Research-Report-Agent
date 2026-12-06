@@ -1,7 +1,5 @@
 # ResearchMind Backend Service
 
-(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& "e:\python\Generative AI\.venv\Scripts\Activate.ps1")         
-
 
 FastAPI service coordinating web research, LLM draft synthesis, report critique, and Razorpay billing.
 
@@ -12,8 +10,8 @@ Activate your virtual environment and run the server with Uvicorn:
 ```powershell
 Set-Location backend
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-uvicorn main:app --reload
+uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt
+python -m uvicorn main:app --reload
 ```
 
 The service runs at `http://127.0.0.1:8000` by default.
